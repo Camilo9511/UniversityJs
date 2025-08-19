@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+</head>
+<body>
+    <form id="formulario">
+        Nombre <input type="text" name="Nombre" value="Camilo">
+        <br/">
+        Apellido <input type="text" name="Apellid" value="Mesa">
+        <br/">
+        Edad <input type="number" name="edad" value="20">
+        <br/">
+
+    </form>
+    <button onclick="mostrarValores()"> Mostrar
+       
+    </button>
+    <button onclick="mostrarAlreves()">Mostrar cadena invertida</button>
+    <div id="valores">Datos obtenidos
+
+    </div> 
+    <h1 id="invertida"></h1>
+    
+
+
+    <script>
+         function mostrarValores(){
+         let formulario = document.forms["formulario"];
+         let texto =""
+         let edad= parseInt(formulario.elements["edad"].value);
+         let acceso = ""
+         for(elemento of formulario){
+            texto+= elemento.value + "<br/>"
+         } 
+         if(edad >18){
+            acceso= "Acceso concedido"
+           
+         } else{
+            acceso = "Acceso denegado"
+             
+         }
+         
+
+         document.getElementById("valores").innerHTML = texto + acceso
+        }
+
+        function mostrarAlreves(){
+            let formulario = document.forms["formulario"];
+            let nombre = formulario.elements["Nombre"].value;
+            let cadenaInvertida = ""
+            for(i=nombre.length-1; i>=0;i--){
+                cadenaInvertida += nombre[i]
+                
+                
+            }
+            document.getElementById("invertida").innerHTML = cadenaInvertida
+            
+        }
+         
+    </script>
+</body>
+</html>

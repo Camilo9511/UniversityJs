@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ejemplo DOM</title>
+    <style>
+        .azul{
+            color:blue;
+        }
+    </style>
+  </head>
+
+  <body>
+    <h1 id="cabecera">Hola desde el DOM</h1>
+    <p id="parrafo">Saludos</p>
+    <p class="azul">Otro parrafo</p>
+    <p class="azul">Terceer parrafo</p>
+    <script>
+      //getelementbyid  
+      let cabecera = document.getElementById("cabecera");
+      console.log("Valor cabecera:" + cabecera.innerHTML); 
+      let parrafo= document.getElementById("parrafo");
+      console.log(`Valor parrafo: ${parrafo.innerHTML}`)
+      console.log("saludos desde java script");
+      //getelementbytagname
+      let parrafos = document.getElementsByTagName("p")
+      console.log(`numero de parrafos: ${parrafos.length}`)
+      //getelementsbyclassname
+      let parrafos1= document.getElementsByClassName("azul")
+       for(i=0; i<parrafos1.length;i++){
+          console.log(`${i} es ${parrafos1[i].innerHTML}`)
+       }
+       //querySelectorAll
+       let parrafos2 = document.querySelectorAll("p.azul")
+       console.log(`estos son los elementos : ${parrafos2.innerHTML}`)
+    </script>
+  </body>
+</html>

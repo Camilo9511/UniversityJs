@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="formulario">
+        Nombre: <input type="text" name="Nombre" value="Camilo">
+        <br/>
+        Apellido: <input type="text" name="Apellido" value="Mesa">
+        <br/>
+        Edad: <input type="number" name="Edad" value="29">
+    </form>
+    <button onclick="mostrarInfo()">
+        Mostrar Informacion
+    </button>
+    <br/>
+    <button onclick="mostrarVocales()">
+        Mostrar vocales del nombre
+    </button>
+    <div id="valores"></div>
+    <h1 id="vocales"></h1>
+    <script>
+        function mostrarInfo(){
+            let formulario = document.forms["formulario"];
+            let elementos = "";
+            for(elements of formulario)[
+                elementos += elements.value+ "<br/>"
+            ]
+            document.getElementById("valores").innerHTML = elementos 
+        }
+        function mostrarVocales(){
+            let formulario = document.forms["formulario"];
+            let nombre = formulario.elements["Nombre"].value.toLowerCase();
+            let vocales = ["a","e","i","o","u"]
+            let contador = 0;
+            for(i=0; i<=nombre.length;i++){
+                let letra = nombre[i];
+                if(vocales.includes(letra)){
+                    contador++
+                }
+            }
+
+            document.getElementById("vocales").innerHTML = `el nombre: ${nombre} tiene ${contador} vocales`    
+            
+
+        }
+
+        
+    </script>
+    
+</body>
+</html>

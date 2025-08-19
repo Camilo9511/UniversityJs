@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p id="parrafo">Hola, bienvenidos</p>
+    <button onclick="cambiarTexto()">Cambiar Texto</button>
+    Nombre: <input id="name" type="text" name="Color" value="red" /><br />
+    <button onclick="cambiarColor()">Cambiar Color</button><br />
+
+    <span id="contador">0</span>
+    <button id="btn-sumar" onclick="sumar()">+</button>
+    <button id="btn-restar" onclick="restar()">-</button>
+
+    <script>
+      //cambiar de texto
+      function cambiarTexto() {
+        document.getElementById("parrafo").innerHTML = "Hola de nuevo";
+        console.log(parrafo);
+      }
+      //cambiar color del parrafo segun el color que se esciba en el input
+      function cambiarColor() {
+        let name = document.getElementById("name");
+        let color = name.value;
+        if (color == "red") {
+          document.getElementById("parrafo").style.color = "red";
+        } else if (color == "blue") {
+          document.getElementById("parrafo").style.color = "blue";
+        }
+      }
+      //darle click al mas o menos y cambiar el numero del span
+      function sumar() {
+        let numero = document.getElementById("contador");
+        let contador = numero.innerHTML
+
+         if(contador <=100) {
+             contador++
+             console.log(contador)
+            
+        }
+         document.getElementById("contador").innerHTML = contador; 
+         
+      }
+
+       function restar() {
+        let numero = document.getElementById("contador");
+        let contador = numero.innerHTML
+
+         if(contador <=100) {
+             contador--
+             console.log(contador)
+            
+        }
+         document.getElementById("contador").innerHTML = contador; 
+         
+      }
+    </script>
+  </body>
+</html>
